@@ -1,0 +1,17 @@
+.XLIST
+
+; REC.E
+; Автор: Конюхов Д.Л.
+; 21.03.92
+
+;REC	struc
+RCHANDLE	EQU	[SI]
+RCSIZE		EQU	[SI]+2
+RCBUFFER	EQU	[SI]+4
+RCEMPTY		EQU	[SI]+6
+RCCODER		EQU	[SI]+8
+RCFILTER	EQU	[SI]+10
+RCINDEX		EQU	[SI]+12
+;REC	ends
+
+.LIST

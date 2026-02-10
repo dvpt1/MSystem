@@ -1,0 +1,35 @@
+.XLIST
+
+; STRING.MAC
+; Автор: Конюхов Д.Л.
+; 21.02.92
+
+;------ Длина строки
+mfunc	strlen,<near src>,<word>,extrn
+;------ Копировать строки
+mfunc	strcpy,<near dest,near src>,,extrn
+;------ Конкатенировать строки
+mfunc	strcat,<near dest,near src1,near src2>,,extrn
+;------ Удаление подстроки из строки
+mfunc	strdel,<near src,DX pos,CX count>,,extrn
+;------ Вставка символа в строку с позиции
+mfunc	strins,<DL char,near src,CX pos>,,extrn
+;------ Найти вхождение символа в ASCIIZ строку
+mfunc	strchr,<DL char,near src>,<word>,extrn
+;------ Сравнить строки
+mfunc	strcmp,<near dest,near src>,,extrn
+;------ Удалить из строки все символы - char
+mfunc	strtran,<near dest,near src,byte char>,,extrn
+;------ Дополнить строку ASCIIZ символом заполнителем
+mfunc	strfill,<byte char,near src,CX count>,,extrn
+
+;------ Прописной символ в заглавной
+mfunc	chrupr,<AL char>,<byte>,extrn
+;------ Заглавный символ в прописной
+mfunc	chrlow,<AL char>,<byte>,extrn
+;------ Прописные символы в заглавные
+mfunc	strupr,<near src>,,extrn
+;------ Заглавные символы в прописные
+mfunc	strlow,<near src>,,extrn
+
+.LIST

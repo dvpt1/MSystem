@@ -1,0 +1,49 @@
+.XLIST
+
+; STOV.MAC
+; 21.03.92
+; Автор: Конюхов Д.Л.
+
+;------	Преобразует byte в string
+mfunc	btos,<byte val,near string,word radix>,,extrn
+;------	Преобразует string в byte
+mfunc	stob,<near string>,<byte>,extrn
+;------	Преобразует word в string
+mfunc	wtos,<word val,near string,word radix>,,extrn
+;------	Преобразует string в word
+mfunc	stow,<near string>,<word>,extrn
+;------	Преобразует dword в string
+mfunc	dtos,<dword val,near string,word radix>,,extrn
+;------	Преобразует string в dword
+mfunc	stod,<near string>,<dword>,extrn
+;------	Преобразует float в string
+mfunc	ftos,<qword val,near string,word radix>,,extrn
+;------	Преобразует string в float
+mfunc	stof,<near string>,<qword>,extrn
+
+;------	Преобразует byte в hex
+mfunc	btoh,<AL byt>,<byte>,extrn
+;------	Преобразует byte в string hex
+mfunc	btosh,<byte val,near string>,,extrn
+;------	Преобразует word в string hex
+mfunc	wtosh,<word val,near string>,,extrn
+;------	Преобразует string hex в byte
+mfunc	shtob,<near string>,<byte>,extrn
+;------	Преобразует string hex в word
+mfunc	shtow,<near string>,<word>,extrn
+
+;------	Преобразует переменную типа дата (date dd.mm.yyyy) в string
+mfunc	dttos,<word val,near string>,,extrn
+;------	Преобразует переменную типа время (time cc:mm:ss) в string
+mfunc	tmtos,<word val,near string>,,extrn
+
+;------	Преобразует byte в string bin
+mfunc	btosb,<byte val,near string>,,extrn
+;------	Преобразует word в string bin
+mfunc	wtosb,<word val,near string>,,extrn
+;------	Преобразует string bin в byte
+mfunc	sbtob,<near string>,<byte>,extrn
+;------	Преобразует string bin в word
+mfunc	sbtow,<near string>,<word>,extrn
+
+.LIST

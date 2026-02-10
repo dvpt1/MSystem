@@ -1,0 +1,30 @@
+.XLIST
+
+; MATH.MAC
+; 21.03.92
+; Автор: Конюхов Д.Л.
+
+;
+add32	macro	val1h,val1l,val2h,val2l,resl,resh
+	LoadValue	<DX>,<val1h>
+	LoadValue	<AX>,<val1l>
+	add	AX, val2l
+	adc	DX, val2h
+	SaveValue	<resl>,<AX>
+	SaveValue	<resh>,<DX>
+endm
+;
+sub32	macro	val1h,val1l,val2h,val2l,resl,resh
+	LoadValue	<DX>,<val1h>
+	LoadValue	<AX>,<val1l>
+	sub	AX, val2l
+	sbb	DX, val2h
+	SaveValue	<resl>,<AX>
+	SaveValue	<resh>,<DX>
+endm
+;
+mfunc	mul32,<dword val1,dword val2>,<dword>,extrn
+;
+mfunc	div32,<dword val1,dword val2>,<dword>,extrn
+
+.LIST

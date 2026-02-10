@@ -1,0 +1,44 @@
+.XLIST
+
+; IO.MAC
+; 21.03.92
+; Автор: Конюхов Д.Л.
+
+; File access constants
+F_READ	= 0
+F_WRITE	= 1
+F_RDWR	= 2
+
+;------	Открыть файл, если нет создать
+mfunc	faccess,<near path>,<word>,extrn
+;------	Открыть файл
+mfunc	fopen,<near path,byte access>,<word>,extrn
+;------	Создать файл
+mfunc	fcreat,<near path,word attr>,<word>,extrn
+;------	Закрыть файл
+mfunc	fclose,<BX handle>,,extrn
+;------	Сбросить диск
+mfunc	fflush,,,extrn
+;------	Усекает размер файла до текущей позиции в файле
+mfunc	ftrunc,<BX handle>,<word>,extrn
+;------	Читает файл
+mfunc	fread,<BX handle,near buf,CX count>,<word>,extrn
+;------	Пишет файл
+mfunc	fwrite,<BX handle,near buf,CX count>,<word>,extrn
+;------ Изменение позиции для чтения/записи
+mfunc	fseek,<BX handle,dword pos>,<dword>,extrn
+;------ Определить текущую позицию в файле (DX * 65536) + AX - байт
+mfunc	frecno,<BX handle>,<dword>,extrn
+;------ Переместить указатель позиции в начало файла
+mfunc	fgobof,<BX handle>,<dword>,extrn
+;------ Переместить указатель позиции в конец файла
+mfunc	fgoeof,<BX handle>,<dword>,extrn
+;------	Определить длину файла в (DX * 65536) + AX - байт
+mfunc	fsize,<BX handle>,<dword>,extrn
+
+;------ Delete a file
+intr	_fdelete,<DS NameSeg DX NameOfs>,,21h,41h
+;------ Rename a file
+intr	_frename,<ES OrigSeg DI OrigOfs,DS NewSeg DX NewOfs>,,21h,56h
+
+.LIST

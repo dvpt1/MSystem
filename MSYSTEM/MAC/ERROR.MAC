@@ -1,0 +1,12 @@
+.XLIST
+
+; ERROR.MAC
+; Автор: Конюхов Д.Л.
+; 21.03.92
+
+;------ Возвращает расширенную ошибку DOS
+mfunc	doserror,,<word>,extrn
+;------ Мой обработчик ошибок
+mfunc	vectors,,,extrn
+
+.LIST

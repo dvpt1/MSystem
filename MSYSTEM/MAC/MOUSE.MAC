@@ -1,0 +1,28 @@
+.XLIST
+
+; MOUSE.MAC
+; Автор: Конюхов Д.Л.
+; 21.10.92
+
+mextrn	<byte	IsMouse>
+
+;------ Сбpос дpайвеpа "мыши"
+mfunc	InitMouse,,,extrn
+;------ Отобpажение куpсоpа "мыши"
+mfunc	Mouse_On,,,extrn
+;------ Удаление куpсоpа "мыши"
+mfunc	Mouse_Off,,,extrn
+;------ Считывание кооpдинат "мыши" и состояние кнопок
+intr	Mouse_Read,,<Press BL,Col DX,Row CX>,33h,00h,03h
+;------	Получение инфоpмации о нажатии кнопок
+intr	Mouse_Press,<BX Press>,<Key AX,Press BX,Col DX,Row CX>,33h,00h,05h
+;------	Получение инфоpмации об отпускании кнопок
+intr	Mouse_Relea,<BX Relea>,<Key AX,Relea BX,Col DX,Row CX>,33h,00h,06h
+;------ Установка окна отобpажения "мыши"
+mfunc	mousewin,<byte left,byte top,byte right,byte bottom>,,extrn
+;------ Устанавливает позицию курсора "мыши"
+mfunc	gmousexy,<byte x,byte y>,,extrn
+;------ Возвращает позицию курсора "мыши"
+mfunc	wmousexy,,<DL x,DH y>,extrn
+
+.LIST

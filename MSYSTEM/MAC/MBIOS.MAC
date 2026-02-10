@@ -1,0 +1,101 @@
+.XLIST
+
+; FILENAME: MBIOS.MAC
+
+
+;----- BIOS Int 10h Video Service interrupt -----
+
+;--- set video mode
+intr	SetVideoMode,<AL Mode>,,10h,00h
+;--- set cursor shape
+intr	SetCursorShape,<CX Cursor>,,10h,01h
+;--- get cursor shape
+intr	GetCursorShape,<BH Page>,<Cursor CX>,10h,03h
+;--- set cursor position
+intr	PutCursorXY,<DL Col,DH Row,BH Page>,,10h,02h
+;--- get cursor position service
+intr	GetCursorXY,<BH Page>,<Col DL,Row DH,Cursor CX>,10h,03h
+;--- read light pen position
+intr	GetLightPenPos,,,10h,04h
+;--- select display page
+intr	SetDisplayPage,<AL Page>,,10h,05h
+;--- scroll window up
+intr	ScrollUp,<AL Count,BH Attr,CL x1,CH y1,DL x2,DH y2>,,10h,06h
+;--- scroll window down
+intr	ScrollDn,<AL Count,BH Attr,CL x1,CH y1,DL x2,DH y2>,,10h,07h
+;--- read attribute\char
+intr	GetCharAttr,<BH Page>,<Char AL,Attr AH>,10h,08h
+;--- write attribute\char
+intr	PutCharAttr,<AL Char,BL Attr,CX Count,BH Page>,,10h,09h
+;--- write character
+intr	PutChar,<AL Char,CX Count,BH Page,BL Color>,,10h,0Ah
+;--- set color palette
+intr	SetColorPalette,<BH Entry,BL Color>,,10h,0Bh
+;--- write graphics pixel
+intr	PutPixel,<CX x,DX y,AL Color>,,10h,0Ch
+;--- read graphics pixel
+intr	GetPixel,<CX x,DX y>,<Color AL>,10h,0Dh
+;--- Get video display mode
+intr	GetVideoMode,,<Mode AL,MaxCols AH,Page BH>,10h,0Fh
+;--- determine the # of rows
+intr	ScreenRows,<DL 25d>,<MaxRows DL>,10h,11h,30h
+
+
+;----- Floppy disk service -----
+
+;--- Reset the floppy disk controller
+intr	DiskReset,<DL Drive>,,13h,00h
+;--- Get the status of the floppy disk controller
+intr	DiskGetStatus,<DL Drive>,,13h,01h
+;--- Read from the floppy disk
+intr	DiskRead,<DL Drive,DH Head,CH Track,CL Sector,AL NSects,ES BufferSeg BX BufferOfs>,,13h,02h
+;--- Write to the floppy disk
+intr	DiskWrite,<DL Drive,DH Head,CH Track,CL Sector,AL NSects,ES BufferSeg BX BufferOfs>,,13h,03h
+;--- Verify sectors on the disk
+intr	DiskVerify,<DL Drive,DH Head,CH Track,CL Sector,AL NSects,ES BufferSeg BX BufferOfs>,,13h,04h
+;--- Format a track on the floppy
+intr	DiskFormat,<DL Drive,DH Head,CH Track,CL Sector,AL NSects,ES BufferSeg BX BufferOfs>,,13h,05h
+;--- LongRead from the floppy disk
+intr	DiskLongRead,<DL Drive,DH Head,CH Track,CL Sector,AL NSects,ES BufferSeg BX BufferOfs>,,13h,0Ah
+;--- LongWrite to the floppy disk
+intr	DiskLongWrite,<DL Drive,DH Head,CH Track,CL Sector,AL NSects,ES BufferSeg BX BufferOfs>,,13h,0Bh
+;--- Set type the floppy disk
+intr	DiskType,<DL Drive,AL type_drive>,,13h,17h
+;--- Set space the floppy disk for format
+intr	DiskSpace,<DL Drive,CH Track,CL Sector>,,13h,18h
+
+
+;----- BIOS serial port service -----
+
+;--- Initialize the COM port
+intr	COMInit,<DX Port,AL Flag>,,14h,00h
+;--- Write a character to the COM port
+intr	COMWrite,<DX Port>,<Char AL>,14h,01h
+;--- Read a character from the COM port
+intr	COMRead,<DX Port,AL Char>,,14h,02h
+;--- Get the COM port status
+intr	COMStatus,<DX Port>,<Status AX>,14h,03h
+
+
+;----- BIOS Keyboard interrupt -----
+
+;--- Read the next character
+intr	KBDRead,,<Char AL,Scan AH>,16h,00h
+;--- Returns the keyboard status
+intr	KBDStatus,,<Char AL,Scan AH>,16h,01h
+;--- Returns the keyboard flags
+intr	KBDFlags,,<StatusKbd AL>,16h,02h
+;--- Write the next character
+intr	KBDWrite,<CL Char,CH Scan>,,16h,05h
+
+
+;----- BIOS Printer interrupt -----
+
+;--- Write a character to the printer
+intr	PRNChar,<AL Char,DX LPT>,,17h,00h
+;--- Initialize the printer port
+intr	PRNInit,<DX LPT>,<Flag AH>,17h,01h
+;--- Return the printer status
+intr	PRNStatus,<DX LPT>,<Status AH>,17h,02h
+
+.LIST

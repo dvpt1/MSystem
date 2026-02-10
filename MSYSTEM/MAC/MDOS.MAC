@@ -1,0 +1,199 @@
+.XLIST
+
+; FILENAME: MDOS.MAC
+
+
+;--- Exit from program
+intr	Quit,,,20h
+;--- Keep
+intr	Keep,<DS SegToPSP DX OfsToPSP>,,27h
+
+
+;----- Dos Function call -----
+
+;--- Terminate the program
+intr	Terminate10Program,,,21h,00h
+;--- Read the keyboard and echo to the screen
+intr	ReadKBDEcho,,<Char AL>,21h,01h
+;--- Output a character
+intr	CharacterOutput,<DL Char>,,21h,02h
+;--- Read character from auxiliary device
+intr	AuxiliaryInput,,<Char AL>,21h,03h
+;--- Write a character to the auxiliary device
+intr	AuxiliaryOutput,<DL Char>,,21h,04h
+;--- Send character to standard list device
+intr	PrinterOutput,<DL Char>,,21h,05h
+;--- Console Input/Output
+intr	ConsoleIO,<DL Char>,<Char DL>,21h,06h
+;--- Unfiltered character input without echo
+intr	UnfilteredCharInput,,<Char DL>,21h,07h
+;--- Character input without echo
+intr	CharInputNoEcho,,<Char DL>,21h,08h
+;--- Display a '$' terminated string
+intr	WriteString,<DS StringSeg DX StringOfs>,,21h,09h
+;--- Read text and store it in a buffer
+intr	BufferedInput,<DS StringSeg DX StringOfs>,,21h,0Ah
+;--- Check if input is available
+intr	GetInputStatus,,,21h,0Bh
+;--- Clear the input buffer and check for input
+intr	ResetInputBuffer,<AL Function,DS StringSeg DX StringOfs>,,21h,0Ch
+;--- Flush all DOS file buffers to disk
+intr	ResetDisk,,,21h,0Dh
+;--- Set the default disk drive
+intr	ChangeDrive,<DL Drive>,<MaxDrive AL>,21h,0Eh
+;--- Open a file using FCB's
+intr	OpenFCBFile,<DS FCBSeg DX FCBOfs>,,21h,0Fh
+;--- Close a file that uses FCB's
+intr	CloseFCBFile,<DS FCBSeg DX FCBOfs>,,21h,10h
+;--- Search for the first matching file
+intr	FindFirstFCB,<DS FCBSeg DX FCBOfs>,,21h,11h
+;--- Find the next matching file
+intr	FindNextFCB,<DS FCBSeg DX FCBOfs>,,21h,12h
+;--- Delete a file using FCB's
+intr	DeleteFCBFile,<DS FCBSeg DX FCBOfs>,,21h,13h
+;--- Reads the next block from a fil
+intr	SequentialFCBRead,<DS FCBSeg DX FCBOfs>,,21h,14h
+;--- Writes the next block of data to a file
+intr	SequentialFCBWrite,<DS FCBSeg DX FCBOfs>,,21h,15h
+;--- Create and/or open a file for i/o
+intr	CreateFCBFile,<DS FCBSeg DX FCBOfs>,,21h,16h
+;--- Rename a file using FCB's
+intr	RenameFCBFile,<DS FCBSeg DX FCBOfs>,,21h,17h
+;--- Get the current disk drive
+intr	GetDrive,,<Drive AL>,21h,19h
+;--- Set the Disk Transfer Area address
+intr	SetDTA,<DS DTASeg DX DTAOfs>,,21h,1Ah
+;--- Get allocation information for the default drive
+intr	DefaultDiskAllocation,,<FATOfs BX FATSeg DS,MaxKlaster DX,MaxSector AL,SectorByte CX>,21h,1Bh
+;--- Get allocation information for a specific drive
+intr	DiskAllocation,<DL Drive>,<FATOfs BX FATSeg DS,MaxKlaster DX,MaxSector AL,SectorByte CX>,21h,1Ch
+;--- Perform a random file read
+intr	RandomFCBRead,<DS FCBSeg DX FCBOfs>,,21h,21h
+;--- Perform random file write
+intr	RandomFCBWrite,<DS FCBSeg DX FCBOfs>,,21h,22h
+;--- Get file size in records
+intr	GetFCBFileSize,<DS FCBSeg DX FCBOfs>,,21h,23h
+;--- Set the random record number
+intr	SetFCBFileRecord,<DS FCBSeg DX FCBOfs>,,21h,24h
+;--- Set an interrupt vector
+intr	SetVector,<DS VectorSeg DX VectorOfs,AL Vector>,,21h,25h
+;--- Create a Program Segment Prefix(PSP)
+intr	CreatePSP,<DX PSPSeg>,,21h,26h
+;--- Random block read of a file
+intr	RandomFCBBlockRead,<DS FCBSeg DX FCBOfs,CX Count>,,21h,27h
+;--- Random block write to a file
+intr	RandomFCBBlockWrite,<DS FCBSeg DX FCBOfs,CX Count>,,21h,28h
+;--- Parse a filename
+intr	ParseFCBFilename,<AL Flags,DS FilenameSeg SI FilenameOfs,ES FCBSeg DI FCBOfs>,,21h,29h
+;--- Get the DOS Date
+intr	GetDate,,<Year CX,Month DH,Day DL>,21h,2Ah
+;--- Set the DOS Date
+intr	SetDate,<CX Year,DH Month,DL Day>,,21h,2Bh
+;--- Get the DOS Time
+intr	GetTime,,<Hour CH,Minute CL,Second DH,Hundredth DL>,21h,2Ch
+;--- Set the DOS Time
+intr	SetTime,<CH Hour,CL Minute,DH Second,DL Hundredth>,,21h,2Dh
+;--- Set the DOS verify flag
+intr	SetVerifyFlag,<AL Flag,DL 00h>,,21h,2Eh
+;--- Get the DTA address
+intr	GetDTA,,<DTAOfs BX DTASeg ES>,21h,2Fh
+;--- Get the MS-DOS Version #
+intr	GetDOSVersion,,<VerL AL,VerD AH>,21h,30h
+;--- Terminate and stay resident
+intr	TSR,<AL Result,DX Paragraphs>,,21h,31h
+;--- Get or set the Ctrl-Break flag
+intr	GetSetBREAK,<AL Mode,DL Value>,,21h,33h
+;--- Get the interrupt vector
+intr	GetVector,<AL Vector>,<VectorOfs BX VectorSeg ES>,21h,35h
+;--- Returns allocation info. about a disk
+intr	GetDiskSpace,<DL Disk>,<FreeTrack BX,SectorByte CX,AllTrack DX>,21h,36h
+;--- Get or set the current info. about the country
+intr	GetSetCountryInfo,<DS BufferSeg DX BufferOfs,AL ShortCode,BX LongCode>,<CodeCountry BX>,21h,38h
+;--- Create a directory
+intr	CreateDir,<DS NameSeg DX NameOfs>,,21h,39h
+;--- Delete a directory
+intr	RemoveDir,<DS NameSeg DX NameOfs>,,21h,3Ah
+;--- Set the current directory
+intr	ChangeDirectory,<DS NameSeg DX NameOfs>,,21h,3Bh
+;--- Create or truncate a file
+intr	CreateFile,<CX Attributes,DS NameSeg DX NameOfs>,<Handle AX>,21h,3Ch
+;--- Open an existing file
+intr	OpenFile,<AL AccessMode,DS NameSeg DX NameOfs>,<Handle AX>,21h,3Dh
+;--- Close a file
+intr	CloseFile,<BX Handle>,,21h,3Eh
+;--- Read from DOS file handle
+intr	ReadFile,<BX Handle,CX Count,DS BufferSeg DX BufferOfs>,<Dount AX>,21h,3Fh
+;--- Write to File Handle
+intr	WriteFile,<BX Handle,CX Count,DS BufferSeg DX BufferOfs>,<Dount AX>,21h,40h
+;--- Delete a file
+intr	DeleteFile,<DS NameSeg DX NameOfs>,,21h,41h
+;--- Move the file pointer
+intr	SeekFile,<AL Mode,BX Handle,CX OfsHigh,DX OfsLow>,<NewHigh DX,NewLow AX>,21h,42h
+;--- Get/Set File Attributes
+intr	GetSetAttributes,<AL Mode,DS NameSeg DX NameOfs>,<Attributes CX>,21h,43h
+;--- Device-driver control
+intr	IOCTL,<AL Function,BX HandleDrive,CX Count,DS BufSegDevInfo DX BufferOfs>,,21h,44h
+;--- Duplicate file handle
+intr	DuplicateHandle,<BX Handle>,,21h,45h
+;--- Force duplicate file handles
+intr	ForceDupHandle,<BX OriginalHandle,CX HandleCopy>,,21h,46h
+;--- Get the current directory
+intr	GetCurrentDir,<DL Drive,DS NameSeg SI NameOfs>,,21h,47h
+;--- Allocate memory blocks
+intr	AllocateMemory,<BX Paragraphs>,<ParagMemory BX,MemorySeg AX>,21h,48h
+;--- Release memory blocks
+intr	FreeMemory,<ES BlockAddress>,,21h,49h
+;--- Modify a memory block
+intr	ModifyMemory,<BX Size,ES MemoryBlock>,<ParagMemory BX>,21h,4Ah
+;--- Execute a program
+intr	Exec,<AL Type,ES ParmSeg BX ParmOfs,DS ProgramSeg DX ProgramOfs>,,21h,4Bh
+;--- Terminate program
+intr	TerminateProgram,<AL ErrorLevel>,,21h,4Ch
+;--- Get DOS return code
+intr	GetReturnCode,,<CodeReturn AH>,21h,4Dh
+;--- Find first directory entry
+intr	FindFirst,<CX Attributes,DS PathSeg DX PathOfs>,,21h,4Eh
+;--- Find next directory entry
+intr	FindNext,,,21h,4Fh
+;--- Get the parameters system
+intr	GetParamSys,,<ParamOfs BX ParamSeg ES>,21h,52h
+;--- Get the value of DOS's verify flag
+intr	GetVerifyFlag,,<Flag AL>,21h,54h
+;--- Rename a file
+intr	RenameFile,<ES OrigSeg DI OrigOfs,DS NewSeg DX NewOfs>,,21h,56h
+;--- Read or Modify the time and date of a file
+intr	GetSetFileDateTime,<AL GetSet,BX Handle,CX Time,DX Date>,<Time CX,Date DX>,21h,57h
+;--- Get or set DOS's memory allocation strategy
+intr	GetSetAllocationStrategy,,,21h,58h
+;--- Get more detailed info. about a DOS error
+intr	GetExtendedErrors,<BX 00h>,,21h,59h
+;--- Create a temporary file
+intr	CreateTemporaryFile,<CX Attribute,DS FilenameSeg DX FilenameOfs>,<Handle AX>,21h,5Ah
+;--- Create a new file
+intr	CreateNewFile,<CX Attribute,DS FilenameSeg DX FilenameOfs>,<Handle AX>,21h,5Bh
+;--- Set access ability to a region in a file
+intr	ControlFileAccess,<AL LockUnlock,BX Handle,CX OffsetHigh,DX OffsetLow,SI LengthHigh,DI LengthLow>,,21h,5Ch
+;--- Get the name of the local machine
+intr	GetMachineName,<DS BufferSeg DX BufferOfs>,,21h,5Eh,00h
+;--- Set the printer's setup
+intr	SetupPrinter,<DS BufferSeg SI BufferOfs,BX ListIndex,CX StrLength>,,21h,5Eh,02h
+;--- Get the printer's setup
+intr	GetPrinterSetup,<DS BufferSeg SI BufferOfs,BX ListIndex>,,21h,5Eh,03h
+;--- Inspect the system redirection list
+intr	GetListEntry,<BX ListIndex,DS DeviceSeg SI DeviceOfs,ES NetworkSeg DI NetworkOfs>,,21h,5Fh,02h
+;--- Redirect a device
+intr	GetListEntry,<BL Type,CX Save,DS DeviceSeg SI DeviceOfs,ES NetworkSeg DI NetworkOfs>,,21h,5Fh,03h
+;--- Cancel the redirection of a device
+intr	GetListEntry,<CX Save,DS DeviceSeg SI DeviceOfs>,,21h,5Fh,04h
+;--- Get Program Segment Prefix(PSP)
+intr	GetPSPAddress,,<PSPSeg BX>,21h,62h
+
+
+;--- Dos function disk
+
+;--- Absolute read
+intr	AbsRead,<AL Drive,CX Count,DX BeginSector,DS BufferSeg BX BufferOfs>,,25h
+;--- Absolute write
+intr	AbsWrite,<AL Drive,CX Count,DX BeginSector,DS BufferSeg BX BufferOfs>,,26h
+
+.LIST

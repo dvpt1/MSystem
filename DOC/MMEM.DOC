@@ -1,0 +1,11 @@
+; Memory Macros
+
+MOVEMEM MACRO SourceSeg, SourceOfs, DestSeg, DestOfs, Count, DF
+XCHGMEM MACRO SourceSeg, SourceOfs, DestSeg, DestOfs, Count
+COPYMEM MACRO   SOURCE, DEST, Count, DF
+EXCHMEM MACRO   SOURCE1, SOURCE2, Count
+FILLMEM	MACRO	Fill, MemSeg, MemOfs, Count
+SCASMEM	MACRO	PR, Char, MemSeg, MemOfs, Count, DF
+CMPSMEM	MACRO	PR, SourceSeg, SourceOfs, DestSeg, DestOfs, Count, DF
+FarPtrAddress	macro	Segment, Ofs
+CompareFarPointers	macro	Seg1, Ofs1, Seg2, Ofs2

@@ -1,0 +1,21 @@
+; FILENAME: MMACROS.MAC
+
+LenString        macro    StringSeg, StringOfs, StringLen
+ChrString        macro    char, StringSeg, StringOfs
+CpyString        macro    DstSeg, DstOfs, SrcSeg, SrcOfs
+CmpString        macro    Count, DstSeg, DstOfs, SrcSeg, SrcOfs, Direction
+MUPPER  macro    Char
+MakePascalString macro    Id, Msg
+GetVideoSeg      macro    SegScrn
+GetVideoOff      macro    CurX, CurY, CurMaxX, OfsScrn
+DosCall macro    Service
+Beep    macro
+MINDEX macro     IReg, Index, Long
+PAUSE   macro    Count
+differ  macro    dif1, dif2, reg
+average macro    ave1, ave2, reg
+InsChar macro    Char,Direction
+NewStack        macro     Old_SS,Old_SP,New_SS,New_SP
+OldStack        macro     Old_SS,Old_SP
+PUSH_REGS        macro    reg_list
+POP_REGS        macro     reg_list

@@ -1,0 +1,71 @@
+.XLIST
+
+; NB.MAC
+
+mextrn	<word	parole>
+
+mextrn	<byte	box1,byte	box2>
+
+mextrn	<byte	nb_file>
+mextrn	<word	handle>
+mextrn	<byte	nb_temp>
+
+mextrn	<byte	done>
+mextrn	<word	rcount>
+mextrn	<word	R_cur>
+mextrn	<byte	Y_cur>
+mextrn	<word	rmark>
+
+mextrn	<byte	recno>
+mextrn	<byte	pname>
+mextrn	<byte	phone>
+mextrn	<byte	fax>
+mextrn	<byte	cod>
+mextrn	<byte	adres>
+mextrn	<byte	note>
+
+mextrn	<word	key>
+
+mextrn	<byte	f_pname>
+mextrn	<byte	f_phone>
+mextrn	<byte	f_fax>
+mextrn	<byte	f_cod>
+mextrn	<byte	f_adres>
+mextrn	<byte	f_note>
+
+mextrn	<byte	f_s>
+mextrn	<byte	f_w5>
+
+mextrn	<byte	t_pname>
+mextrn	<byte	t_phone>
+mextrn	<byte	t_fax>
+mextrn	<byte	t_cod>
+mextrn	<byte	t_adres>
+mextrn	<byte	t_note>
+
+mextrn	<byte	titl>
+mextrn	<byte	w_ins>
+mextrn	<byte	w_del>
+mextrn	<byte	w_inp>
+mextrn	<byte	w_loc>
+mextrn	<byte	w_exp>
+mextrn	<byte	w_imp>
+mextrn	<byte	w_move>
+
+mextrn	<byte	fr_ins>
+mextrn	<byte	fr_del>
+mextrn	<byte	fr_loc>
+mextrn	<byte	fr_found>
+mextrn	<byte	fr_exp>
+mextrn	<byte	fr_imp>
+mextrn	<byte	fr_move>
+mextrn	<byte	fr_exit>
+
+mextrn	<word	p_loc,word	l_loc>
+
+mfunc	locate,<word InxCur,byte X1,byte Y1>,<word>,extrn
+mfunc	move,<word InxCur>,<word>,extrn
+mfunc	export,<word InxCur>,,extrn
+mfunc	import,<word InxCur>,<word>,extrn
+
+.LIST

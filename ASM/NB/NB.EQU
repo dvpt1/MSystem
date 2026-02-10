@@ -1,0 +1,12 @@
+.XLIST
+
+; NB.EQU
+
+sizecom	= 10000+256
+
+c_m	= (BLUE shl 4) + YELLOW
+c_l	= (BROWN shl 4) + BLACK
+lrecno	= 50+30+30+30+75+70
+lpath	= 80
+
+.LIST

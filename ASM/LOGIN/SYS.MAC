@@ -1,0 +1,50 @@
+.XLIST
+
+; SYS.MAC
+; Автор: Конюхов Д.Л.
+; 21.03.92
+
+;------ Инициализировать систему
+mfunc	initsys,,,extrn
+;------ Количество параметров
+mfunc	argn,,<word>,extrn
+;------ Параметр
+mfunc	argv,<word narg,near sarg>,,extrn
+;------	Параметр из окружения
+mfunc	getenv,<near ENV,near prmenv>,,extrn
+;------ Вернуть имя файла и путь загрузки из Env
+mfunc	pathexec,<near PathName>,,extrn
+;------	Выход
+intr	halt,<AL ErrorLevel>,,21h,4Ch
+;------ Keep
+intr	_keep,<DX OfsToPSP>,,27h
+;------ Terminate and stay resident
+intr	_TSR,<AL Result,DX Paragraphs>,,21h,31h
+;------	Выделить память из кучи
+mfunc	getmem,<word lenbyte>,<near>,extrn
+;------	Освободить память в куче
+mfunc	freemem,<near pointer>,,extrn
+;------	Изменить длину памяти в куче
+mfunc	release,<near pointer,word lenbyte>,,extrn
+;------	Количество near свободной памяти
+mfunc	memfree,,<word>,extrn
+;------	Загрузить и выполнить
+mfunc	command,<near scmd,near sprm>,<word>,extrn
+;------	Дать адрес вектора
+mfunc	getvect,<AL vector>,<far>,extrn
+;------	Установить новый адрес вектора
+mfunc	setvect,<AL vector,far newvector>,,extrn
+;------	Выделить far память из кучи
+mfunc	fargetmem,<dword bytes>,<far>,extrn
+;------	Освободить far память в куче
+mfunc	farfreemem,<far memory>,,extrn
+;------	Изменить far длину памяти в куче
+mfunc	farrelease,<far memory,dword bytes>,,extrn
+;------	Количество far свободной памяти
+mfunc	farmemfree,,<dword>,extrn
+
+mextrn	<word HeapTop>
+mextrn	<word EnvSeg>
+mextrn	<word PSPSeg>
+
+.LIST

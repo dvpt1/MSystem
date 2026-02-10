@@ -1,0 +1,7 @@
+; ADIR.EQU
+
+size_com	= 6500+256
+size_stack	= 5120
+lendta	= 22
+lenfile	= 12
+lenpath	= 78

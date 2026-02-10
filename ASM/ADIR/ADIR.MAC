@@ -1,0 +1,21 @@
+.XLIST
+
+; ADIR.MAC
+
+mextrn	<byte	mould>
+mextrn	<word	count>
+mextrn	<word	p_path>
+mextrn	<word	p_dir>
+mextrn	<dword	total>
+
+mextrn	<byte	f_s>
+
+mextrn	<byte	sdta>
+
+mextrn	<byte	done>
+
+mfunc	ffind,,,extrn
+mfunc	fsort,,,extrn
+mfunc	fchoise,,,extrn
+
+.LIST

@@ -1,0 +1,90 @@
+.XLIST
+
+; CONIO.MAC
+; Автор: Конюхов Д.Л.
+; 21.03.92
+
+;------	Цвета
+BLACK		= 0
+BLUE		= 1
+GREEN		= 2
+CYAN		= 3
+RED		= 4
+MAGENTA		= 5
+BROWN		= 6
+LIGHTGRAY	= 7
+DARKGRAY	= 8
+LIGHTBLUE	= 9
+LIGHTGREEN	= 10
+LIGHTCYAN	= 11
+LIGHTRED	= 12
+LIGHTMAGENTA	= 13
+YELLOW		= 14
+WHITE		= 15
+
+BLINK		= 128
+
+;------	Куpсоp
+ON_CURSOR	= 0607h
+OFF_CURSOR	= 2000h
+
+;------	Инициализировать дисплей
+mfunc	initcon,,,extrn
+;------ Устанавливает режим экрана
+mfunc	textmode,<AL Mode>,,extrn
+;------ Установить цвет символа и фона
+mfunc	setcolor,<AL Color>,,extrn
+;------ Взять цвет символа и фона
+mfunc	getcolor,,<byte>,extrn
+;------ Очистить экран
+mfunc	clrscr,,,extrn
+;------ Очистить заданную область экрана
+mfunc	clrbox,<byte left,byte top,byte right,byte bottom>,,extrn
+;------ Установить окно
+mfunc	window,<CL left,CH top,DL right,DH bottom>,,extrn
+;------ Выводит на экран строку символов ASCIIZ
+mfunc	cputs,<near String>,,extrn
+;------ Выводит на экран массив символов char[]
+mfunc	cputc,<near char[],word len>,,extrn
+;------ Выводит на экран строку символов ASCIIZ с chr(255)
+mfunc	cputp,<near String,byte HotAttr>,<byte>,extrn
+;------ Выводит на экран строку символов
+mfunc	cputg,<near value,word len,word pos>,,extrn
+;------ Редактирует на экране строку символов ASCIIZ
+mfunc	cgets,<near String>,,extrn
+;------ Редактирует на экране массив символов char[]
+mfunc	cgetc,<near String,word len>,,extrn
+;------ Устанавливает позицию курсора
+mfunc	gotoxy,<DL x,DH y>,,extrn
+;------ Возвращает позицию курсора
+mfunc	wherexy,,<DL x,DH y>,extrn
+;------ Читать/установить тип курсора
+mfunc	cursor,<CX cursor_type>,<word>,extrn
+;------ Рисует рамку
+mfunc	drawbox,<byte left,byte top,byte right,byte bottom,near box>,,extrn
+;------ Рисует тень
+mfunc	drawtenj,<byte left,byte top,byte right,byte bottom>,,extrn
+;------ Рисует текст, где {chr(255)Color} и db 0,0 - маркер конца
+mfunc	drawtxt,<byte left,byte top,near txt>,,extrn
+;------ Запоминает экран
+mfunc	savescr,<byte left,byte top,byte right,byte bottom,near dest>,,extrn
+;------ Вспоминает экран
+mfunc	restscr,<byte left,byte top,byte right,byte bottom,near scr>,,extrn
+;------ Копирует экран
+mfunc	copyscr,<byte left,byte top,byte right,byte bottom,byte destleft,byte desttop>,,extrn
+;------ Читать символ с клавиатуры
+mfunc	readkey,,<AL Char,AH Scan>,extrn
+;------ Писать символ в клавиатуру
+mfunc	writekey,<CL Char,CH Scan>,,extrn
+;------ Читать флаги клавиатуры
+mfunc	flagskey,,<byte>,extrn
+
+;------	Глобальные переменные
+mextrn	<byte ScrnAttr,byte ScrnPage,byte ScrnMode,word ScrnSegm>
+mextrn	<word WinMin>
+mextrn	<byte ScrnMinX,byte ScrnMinY>
+mextrn	<word WinMax>
+mextrn	<byte ScrnMaxX,byte ScrnMaxY>
+mextrn	<byte ScrnCurX,byte ScrnCurY>
+
+.LIST
